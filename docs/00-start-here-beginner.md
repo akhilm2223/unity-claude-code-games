@@ -1,0 +1,136 @@
+# 00. Start here: never built a game before?
+
+This page is the whole path, from "I have never opened Unity" to "I shipped a small game and sent the link to a friend." It tells you what **you** do, what **Claude** does, how long each step takes, and what to do when you get stuck.
+
+Be honest with yourself about one thing first: **this repo will not build a game for you.** It sets up Claude Code so it can work inside Unity properly, and it teaches you a way of working that actually finishes games. You are the designer. Claude is your engineer.
+
+---
+
+## Is this for you?
+
+| You... | This repo |
+|---|---|
+| Want to make a small game and are willing to spend a few evenings | Yes, start below |
+| Have never coded | Yes, but expect the setup evening to be the hardest part. Claude writes the code; you need to be comfortable with a terminal and copy-pasting commands |
+| Want a full game from one sentence | No. Nothing does that well yet |
+| Only want a quick browser toy | Honestly, the web is faster for that. Come back when you want real physics, 3D, phones and polish |
+| Are on a Mac | Yes. Everything works; paths differ (noted below). iPhone builds need a Mac anyway |
+
+## What you need
+
+- A computer that can run Unity 6: 16 GB RAM is comfortable, 8 GB works for small games. **20 GB free disk** at least.
+- A Claude plan that includes Claude Code.
+- About 4 evenings for your first game. Do not try to do it in one night.
+
+---
+
+## The path
+
+### Evening 1: Set up (1 to 2 hours)
+
+**You do:**
+1. Install Unity Hub, then Unity 6 (any 6000.x) from [unity.com](https://unity.com/download). In Hub, also tick the **Web** build module.
+2. Install [Claude Code](https://code.claude.com), [git](https://git-scm.com), and [uv](https://docs.astral.sh/uv/) (Python tool the Unity connection uses).
+3. In Unity Hub, create a new project with the **Universal 3D** template.
+4. Follow [01. Connect Claude Code to Unity](01-connect-claude-code-to-unity.md). It is copy-paste.
+5. Copy this repo's `skills/` folder into your project as `.claude/skills/`, and `template/CLAUDE.md` to your project root.
+
+**Then type into Claude Code:**
+> /unity-connect-check
+
+**Claude does:** checks the connection, reads the Unity console, lists your scene and takes a screenshot of the Game view.
+
+**You are done when:** Claude describes what it sees in your Game view. If it cannot, use the troubleshooting table in doc 01, or paste the exact error into Claude and ask it to help you fix the setup.
+
+> Stuck on setup? This is where most people quit, and it is normal. Every problem here has a fix: Unity not started, the MCP window not running, git missing, or Claude Code needing a restart. Ask Claude: *"Here is the error I see: ... Walk me through fixing it one step at a time."*
+
+### Evening 2: Decide the game (1 hour, no code)
+
+This is the step beginners skip, and it is why their games are not fun.
+
+**Type into Claude Code:**
+> /first-game-coach
+
+**Claude does:** asks you what games you like, then helps you pick **one** small game you can finish: one mechanic, one screen, under two minutes a round, a number that goes up. It writes a one-page `DESIGN.md` with you, including a "not in version 1" list.
+
+**You do:** make the decisions. Claude suggests; you choose. If you cannot explain why your game is fun in one sentence, pick a simpler one.
+
+**You are done when:** `DESIGN.md` exists and fits on one screen.
+
+### Evening 3: Build the ugly, complete game (2 to 3 hours)
+
+**Type, one feature at a time:**
+> /unity-feature the main action (from DESIGN.md). Done when: I can do it in Play mode and you show me a screenshot.
+
+Then the goal, then the rules (score, timer, win and lose), then "play again."
+
+**Claude does, every time:** plans the change, writes the C#, wires the scene, checks the console for errors, enters Play mode, takes a screenshot, tells you what it sees, commits.
+
+**You do, every time:** **press Play yourself and try it.** Then tell Claude what felt wrong in plain words: "the jump is too floaty", "I can't tell when I scored." That feedback is the most important thing you contribute.
+
+Rules for this evening:
+- Grey boxes only. No art yet. If it is not fun as boxes, art will not save it.
+- One feature per prompt. Never ten.
+- If Claude says done but you did not see it work, it is not done.
+- Before you stop for the night: `/unity-compile-gate`.
+
+**You are done when:** you can play a full round, win or lose, and play again.
+
+### Evening 4: Make it feel good and ship it (2 hours)
+
+**Type:**
+> /game-feel-pass
+
+**Claude does:** adds sound, camera shake, hit-stop, particles and slow motion on the big moment, one at a time, using values tuned on a real shipped game. All the numbers go into a settings asset you can tweak.
+
+**You do:** play after each effect. Keep what feels better, turn off what does not.
+
+**Then type:**
+> /unity-playtest-eyes
+
+**Claude does:** runs the game and reads back the frame rate, any errors and screenshots, so problems you did not notice get caught.
+
+**Then ship:**
+> /unity-build-ship web
+
+> /unity-web-check
+
+**Claude does:** builds the web version, opens it in a real browser at laptop and phone sizes (including sideways), and reports anything broken.
+
+**You do:** upload the build folder to [itch.io](https://itch.io) (free), send the link to three friends, and watch one of them play without helping.
+
+**You are done when:** someone else has played your game.
+
+---
+
+## What Claude does vs what you do
+
+| Stage | Claude | You |
+|---|---|---|
+| Setup | Diagnoses errors, checks the connection | Installs software, clicks the Unity windows |
+| Design | Asks questions, suggests scope, writes DESIGN.md | Decides what the game is and why it is fun |
+| Build | Writes code, wires scenes, checks errors, screenshots | Plays every feature, says what feels wrong |
+| Feel | Adds effects with tunable settings | Tunes the numbers by playing |
+| Ship | Builds, tests in a browser at phone sizes | Uploads, shares, watches people play |
+
+## When you get stuck
+
+| Problem | Do this |
+|---|---|
+| Claude cannot see Unity | `/unity-connect-check`, then the table in doc 01 |
+| Unity shows red errors and nothing works | `/unity-compile-gate`. One broken script stops everything |
+| Claude keeps "fixing" the same bug | Stop. Ask it to explain the cause before changing code. Add the lesson to `CLAUDE.md` |
+| Claude wrote a big custom system | Ask: *"Does Unity already have this? Use /unity-use-the-engine."* |
+| The game works but is boring | Not a code problem. Simplify the design, or run `/game-feel-pass` |
+| Everything broke | `git` is your undo. Ask Claude: *"Go back to the last commit where the game worked."* |
+| You lost motivation | Cut scope. Ship what you have. A finished small game beats an unfinished big one |
+
+## Mac notes
+
+- Unity installs under `/Applications/Unity/Hub/Editor/<version>/`.
+- Use the same `claude mcp add` command from doc 01 in Terminal, from your project folder.
+- iPhone builds: Unity exports an Xcode project; open it in Xcode, sign with your Apple ID and run on your phone.
+
+## After your first game
+
+Make a second, different small game. Then read [04. Lessons from real sessions](04-lessons-from-real-sessions.md) and [03. The agent toolkit](03-the-agent-toolkit.md) to work the way we do on bigger projects.
