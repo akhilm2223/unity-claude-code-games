@@ -1,8 +1,8 @@
 <div align="center">
 
-# Build real Unity games by talking to Claude Code
+# Claude Code skills for building games in Unity
 
-**Connect Claude Code to the Unity Editor, give it the right rules and skills, and build a playable game one verified step at a time.**
+**The skills, drop-in tools and hard-won lessons Claude Code does not have on its own: connect it to the Unity Editor, make it use the engine instead of rebuilding it, let it see and playtest its own work, and ship.**
 
 Free and MIT-licensed. Built by [Akhil](https://github.com/akhilm2223), who ships webcam-controlled sports games ([livewebtennis.com](https://livewebtennis.com)).
 
@@ -10,7 +10,7 @@ Free and MIT-licensed. Built by [Akhil](https://github.com/akhilm2223), who ship
 
 *The game above is built in Unity, with Claude Code working inside the editor.*
 
-[Connect Claude Code to Unity](docs/01-connect-claude-code-to-unity.md) · [Build your first game](docs/02-build-your-first-game.md) · [Skills](#start-with-four-skills) · [What this has built](#what-this-has-actually-built)
+[Skills](#the-skills) · [Connect Claude Code to Unity](docs/01-connect-claude-code-to-unity.md) · [Agent toolkit](docs/03-the-agent-toolkit.md) · [Lessons](docs/04-lessons-from-real-sessions.md) · [First game guide](docs/02-build-your-first-game.md)
 
 </div>
 
@@ -22,7 +22,9 @@ I built games on the web for a long time. My one big mistake was building them i
 
 Every feature Unity gives you for free (physics, lighting, an editor, one build for web, Android and iPhone) I was rebuilding by hand. When I moved to Unity with Claude Code connected to the editor, the agent could create scenes, read the console, fix its own compile errors and take screenshots to check its work.
 
-Most "AI makes a game" demos are one prompt and a browser toy. One-shot prompting does not make a good game. A **workflow** does: small steps, a compile gate, and the agent looking at what it built before it moves on. This repo is that workflow.
+A simple game is a few minutes of work on the web. The reason to use Unity is everything it gives you. But a coding agent out of the box does not know how to use it well: it cannot see the editor, it hand-writes systems Unity already ships, its API knowledge is out of date, and it says "done" without ever playing the game.
+
+This repo fixes that. Every skill here is something Claude cannot do or does not know by itself, taken from building and shipping real games with it.
 
 ## Quickstart (3 steps)
 
@@ -57,24 +59,30 @@ Or as a plugin:
 
 </details>
 
-## Start with four skills
+## The skills
 
-| Skill | What it does | Use it when |
+| Skill | What Claude cannot do without it | Drop-in tool |
 |---|---|---|
-| [`/unity-connect-check`](skills/unity-connect-check/SKILL.md) | Proves Claude can see your editor: connection, scene, console, a screenshot | First thing every session |
-| [`/unity-feature`](skills/unity-feature/SKILL.md) | Plan, build, compile, look, then commit. One feature at a time | Every new mechanic or system |
-| [`/unity-compile-gate`](skills/unity-compile-gate/SKILL.md) | Zero errors before anything is called done; never leaves half-written C# in `Assets/` | Before every commit |
-| [`/game-feel-pass`](skills/game-feel-pass/SKILL.md) | Juice checklist: hit-stop, camera shake, sound, particles, easing | When it works but feels flat |
+| [`/unity-connect-check`](skills/unity-connect-check/SKILL.md) | See your editor at all: proves the connection, scene, console and a screenshot | |
+| [`/unity-use-the-engine`](skills/unity-use-the-engine/SKILL.md) | Pick Unity's built-in system (Cinemachine, NavMesh, Input System, URP post, Audio Mixer, Timeline...) instead of hand-writing it like web code, and check APIs against your Unity version | |
+| [`/unity-feature`](skills/unity-feature/SKILL.md) | Build one feature properly: plan, build, compile, play, screenshot, commit | |
+| [`/unity-compile-gate`](skills/unity-compile-gate/SKILL.md) | Keep the project green: one half-written script stops the whole editor | |
+| [`/unity-playtest-eyes`](skills/unity-playtest-eyes/SKILL.md) | Know if the game actually plays: frame rate, errors and screenshots from Play mode or a real build | `PlaytestProbe.cs` |
+| [`/game-feel-pass`](skills/game-feel-pass/SKILL.md) | Feel: hit-stop, shake, slow motion with **values tuned by playtesting a shipped game**, not tutorial defaults | `FeelKit.cs` |
+| [`/unity-build-ship`](skills/unity-build-ship/SKILL.md) | Build every platform with one command that reports errors, plus the platform gotchas we hit | `BuildAll.cs` |
+| [`/unity-web-check`](skills/unity-web-check/SKILL.md) | Test the web build in a real browser at phone sizes (portrait and sideways) with Playwright | |
 
-Stop there. You will know in one evening if this is for you.
+The three drop-in tools were compiled and run in a Unity 6 (6000.7.0f1) Windows build before publishing: 0 errors, 0 warnings, and the playtest probe wrote its report and screenshots.
 
 ## What is in this repo
 
 ```
+skills/        8 Claude Code skills, 3 with drop-in C# tools (copy to .claude/skills/ or install as a plugin)
 docs/
   01-connect-claude-code-to-unity.md   setup, transports, troubleshooting, how the agent "sees"
-  02-build-your-first-game.md          from empty project to a playable, juicy first game
-skills/                                Claude Code skills (copy to .claude/skills/ or install as a plugin)
+  02-build-your-first-game.md          how to scope, design and build a first small game with Claude
+  03-the-agent-toolkit.md              the MCP servers we use (Unity, Playwright, Blender) and how they fit together
+  04-lessons-from-real-sessions.md     13 things that went wrong for us, and the rule each one taught
 template/
   CLAUDE.md                            rules for Claude in a Unity project (under 200 lines)
   .mcp.json                            project-scoped MCP config, commit it for your team
