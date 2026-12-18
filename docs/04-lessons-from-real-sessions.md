@@ -55,6 +55,10 @@ Things that happened to us while building games with Claude Code and Unity. None
 **What happened:** after moving a Unity project to a new folder, the first batch-mode run failed with "Scripts have compiler errors" and a missing-file error pointing at the *old* path inside `Library/`. No real code error.
 **Rule:** after moving or renaming a project folder, delete `Library/Bee/` (or all of `Library/`) and let Unity rebuild it. Run once more before you believe a compile error.
 
+### 14. Even our own new script used an old Unity API
+**What happened:** writing the Asset Store import tool, the obvious call `AssetDatabase.ImportPackage` compiled, but Unity 6000.7 marked it obsolete (the replacement is `UnityEditor.AssetPackage.Package.Import`). Every tutorial and every model's training data still uses the old one.
+**Rule:** compile against your real Unity version and read the warnings, not just the errors. An obsolete warning today is a compile error in a later version. If a tool must support several versions, switch with `#if UNITY_6000_7_OR_NEWER`.
+
 ---
 
 Hit something that is not here? Open an issue or PR. Real stories only.
