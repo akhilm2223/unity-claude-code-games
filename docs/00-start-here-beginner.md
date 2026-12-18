@@ -78,6 +78,12 @@ Rules for this evening:
 
 ### Evening 4: Make it feel good and ship it (2 hours)
 
+**Optional, only if the grey-box game is already fun: real art and sound.** Pick a pack on the Asset Store (or free CC0 packs from Kenney or Quaternius), download it in **Package Manager > My Assets** (that part needs your login, so you do it), then type:
+> /unity-asset-store
+
+**Claude does:** imports it, tells you what came in, fixes pink materials, scale, colliders and texture sizes, swaps the grey boxes, and shows you a screenshot. Commit before, so one command undoes it if you hate it.
+
+
 **Type:**
 > /game-feel-pass
 
