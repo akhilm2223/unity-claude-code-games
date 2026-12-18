@@ -49,6 +49,8 @@ This repo fixes that. Every skill here is something Claude cannot do or does not
    ```
    Then open Window > MCP for Unity, start the server, and ask Claude: *"Check the Unity connection and list the scene objects."*
 
+   **Using OpenAI Codex?** Same Unity server: `codex mcp add UnityMCP --url http://127.0.0.1:8080/mcp`. Skills go in `~/.codex/skills/`, and the rules template goes in as `AGENTS.md`. [Details](docs/01-connect-claude-code-to-unity.md#using-openai-codex-instead-or-as-well).
+
 Full walkthrough with every gotcha: **[docs/01-connect-claude-code-to-unity.md](docs/01-connect-claude-code-to-unity.md)**
 
 <details>
@@ -135,7 +137,7 @@ These come from real overnight sessions where things broke:
 
 Found a gotcha? Built something with this? Open an issue or PR. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
-If this helped you ship something, a star helps other people find it.
+⭐ **If this helped you, star the repo.** It is the only way other beginners find it.
 
 ## License
 
