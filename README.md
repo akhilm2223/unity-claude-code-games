@@ -84,19 +84,20 @@ Or as a plugin:
 | [`/game-feel-pass`](skills/game-feel-pass/SKILL.md) | Feel: hit-stop, shake, slow motion with **values tuned by playtesting a shipped game**, not tutorial defaults | `FeelKit.cs` |
 | [`/unity-build-ship`](skills/unity-build-ship/SKILL.md) | Build every platform with one command that reports errors, plus the platform gotchas we hit | `BuildAll.cs` |
 | [`/unity-web-check`](skills/unity-web-check/SKILL.md) | Test the web build in a real browser at phone sizes (portrait and sideways) with Playwright | |
+| [`/unity-asset-store`](skills/unity-asset-store/SKILL.md) | Bring in Asset Store art and sound properly: you download (it needs your login), Claude imports it, finds what came in, fixes pink materials, scale, colliders and texture sizes, and keeps store files out of a public repo | `AssetIntake.cs` |
 
-The three drop-in tools were compiled and run in a Unity 6 (6000.7.0f1) Windows build before publishing: 0 errors, 0 warnings, and the playtest probe wrote its report and screenshots.
+The four drop-in tools were compiled and run in a Unity 6 (6000.7.0f1) Windows build before publishing: 0 errors, 0 warnings, and the playtest probe wrote its report and screenshots.
 
 ## What is in this repo
 
 ```
-skills/        9 Claude Code skills, 3 with drop-in C# tools (copy to .claude/skills/ or install as a plugin)
+skills/        10 Claude Code skills, 4 with drop-in C# tools (copy to .claude/skills/ or install as a plugin)
 docs/
   00-start-here-beginner.md            the full beginner path: 4 evenings, what you do vs what Claude does, when stuck
   01-connect-claude-code-to-unity.md   setup, transports, troubleshooting, how the agent "sees"
   02-build-your-first-game.md          how to scope, design and build a first small game with Claude
   03-the-agent-toolkit.md              the MCP servers we use (Unity, Playwright, Blender) and how they fit together
-  04-lessons-from-real-sessions.md     13 things that went wrong for us, and the rule each one taught
+  04-lessons-from-real-sessions.md     14 things that went wrong for us, and the rule each one taught
 template/
   CLAUDE.md                            rules for Claude in a Unity project (under 200 lines)
   .mcp.json                            project-scoped MCP config, commit it for your team
