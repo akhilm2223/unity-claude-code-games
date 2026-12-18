@@ -27,7 +27,6 @@ Claude Code reads this file at the start of every session. Edit the top section 
 - Physics: move Rigidbodies with forces or `MovePosition` in `FixedUpdate`, not by setting `transform.position`.
 - Use `Time.unscaledDeltaTime` for UI and camera effects that must run during slow motion or pause.
 - Put editor-only code in an `Editor/` folder so it is excluded from builds.
-- Imported models (glTF/FBX): if you need animation clips at runtime and cannot reference them in the inspector, keep the model in a `Resources/` folder and load clips with `Resources.LoadAll<AnimationClip>(path)`.
 
 ## Seeing the game
 
