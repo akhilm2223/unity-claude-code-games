@@ -8,7 +8,7 @@ Free and MIT-licensed. Built by [Akhil](https://github.com/akhilm2223), who ship
 
 ![Webcam tennis built in Unity](docs/media/demo.gif)
 
-*My real swing plays the shot. The game above is built in Unity, with Claude Code working inside the editor.*
+*The game above is built in Unity, with Claude Code working inside the editor.*
 
 [Connect Claude Code to Unity](docs/01-connect-claude-code-to-unity.md) · [Build your first game](docs/02-build-your-first-game.md) · [Skills](#start-with-four-skills) · [What this has built](#what-this-has-actually-built)
 
@@ -20,7 +20,7 @@ Free and MIT-licensed. Built by [Akhil](https://github.com/akhilm2223), who ship
 
 I built games on the web for a long time. My one big mistake was building them in Three.js.
 
-Every feature Unity gives you for free (physics, lighting, animation, an editor, one build for web, Android and iPhone) I was rebuilding by hand. When I moved to Unity with Claude Code connected to the editor, the agent could create scenes, read the console, fix its own compile errors and take screenshots to check its work.
+Every feature Unity gives you for free (physics, lighting, an editor, one build for web, Android and iPhone) I was rebuilding by hand. When I moved to Unity with Claude Code connected to the editor, the agent could create scenes, read the console, fix its own compile errors and take screenshots to check its work.
 
 Most "AI makes a game" demos are one prompt and a browser toy. One-shot prompting does not make a good game. A **workflow** does: small steps, a compile gate, and the agent looking at what it built before it moves on. This repo is that workflow.
 
@@ -85,8 +85,8 @@ template/
 Honest numbers, so you know what to expect.
 
 **Shown:**
-- A web cricket game ported to a native Unity 6 project (URP, Input System, glTFast models) with Claude Code driving the editor through MCP. Clean builds with 0 errors for PC and Android.
-- Webcam-controlled tennis in Unity (the GIF above): the player's real swing picks the shot.
+- A web cricket game ported to a native Unity 6 project (URP, Input System) with Claude Code driving the editor through MCP. Clean builds with 0 errors for PC and Android.
+- The tennis game in the GIF above, built in Unity.
 - Claude creating scenes, wiring components, reading the console and fixing its own compile errors, and taking Game view screenshots to check its work.
 
 **Not shown yet:**
