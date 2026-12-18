@@ -92,7 +92,7 @@ Build the **ugly, complete** game first, then make it pretty. Order:
 3. **Rules.** Timer, score, win and lose.
 4. **Loop.** Play again without restarting Unity.
 5. **Feel.** Sound, shake, particles, slow motion.
-6. **Look.** Materials, lighting, a skybox, maybe models.
+6. **Look.** Materials, lighting and a skybox.
 
 Do not touch step 6 until steps 1 to 5 are fun with grey boxes. If it is not fun with grey boxes, art will not save it.
 
@@ -191,10 +191,9 @@ Patterns that work:
 Once Smash is shipped:
 
 1. **Add one new verb** and see if it makes the game better or just bigger.
-2. **Try a new input.** Our games use a webcam: the player's real swing is the controller. Unusual input is the fastest way to make a small game feel new.
-3. **Make a second, different small game.** Your second game will be twice as good as your first.
+2. **Make a second, different small game.** Your second game will be twice as good as your first.
 
-If this repo reaches enough people, I will add a deeper guide on what I learned taking a game from the web to native Unity: models and animation, phones, and performance. Star the repo to follow along.
+Star the repo to follow along. More guides are coming.
 
 ---
 
