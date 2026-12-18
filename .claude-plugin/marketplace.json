@@ -5,7 +5,7 @@
     {
       "name": "unity-gamedev",
       "source": "./",
-      "description": "Skills for building Unity games with Claude Code: connection check, one-feature workflow, compile gate, game feel pass."
+      "description": "Skills for building Unity games with Claude Code: connect, use the engine, one-feature workflow, compile gate, playtest eyes, game feel, build and ship, web check."
     }
   ]
 }
