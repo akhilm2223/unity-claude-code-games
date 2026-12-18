@@ -10,7 +10,7 @@ Free and MIT-licensed. Built by [Akhil](https://github.com/akhilm2223), who ship
 
 *The game above is built in Unity, with Claude Code working inside the editor.*
 
-[Skills](#the-skills) · [Connect Claude Code to Unity](docs/01-connect-claude-code-to-unity.md) · [Agent toolkit](docs/03-the-agent-toolkit.md) · [Lessons](docs/04-lessons-from-real-sessions.md) · [First game guide](docs/02-build-your-first-game.md)
+**[Never built a game? Start here](docs/00-start-here-beginner.md)** · [Skills](#the-skills) · [Connect Claude Code to Unity](docs/01-connect-claude-code-to-unity.md) · [Agent toolkit](docs/03-the-agent-toolkit.md) · [Lessons](docs/04-lessons-from-real-sessions.md) · [First game guide](docs/02-build-your-first-game.md)
 
 </div>
 
@@ -25,6 +25,16 @@ Every feature Unity gives you for free (physics, lighting, an editor, one build 
 A simple game is a few minutes of work on the web. The reason to use Unity is everything it gives you. But a coding agent out of the box does not know how to use it well: it cannot see the editor, it hand-writes systems Unity already ships, its API knowledge is out of date, and it says "done" without ever playing the game.
 
 This repo fixes that. Every skill here is something Claude cannot do or does not know by itself, taken from building and shipping real games with it.
+
+## What this is, and what it is not
+
+**It is** scaffolding and hard-won process: the setup that lets Claude work inside Unity, skills that make it work like a careful game developer, tested drop-in tools, and lessons that save you hours.
+
+**It is not** a "make me a game" button, an engine or a code generator. It does not supply art, audio or taste. You are the designer; Claude is the engineer. If you do the design and play every feature yourself, it meaningfully raises your odds of actually shipping a small Unity game.
+
+**Honest requirements:** Unity 6, Claude Code, git, uv (Python), a machine that runs Unity, and about 20 GB free disk. It depends on the third-party [MCP for Unity](https://github.com/CoplayDev/unity-mcp) package for the editor connection. iPhone builds need a Mac.
+
+**Never built a game?** Follow **[00. Start here](docs/00-start-here-beginner.md)**: four evenings from setup to a shipped game, with exactly what you do and what Claude does at each step.
 
 ## Quickstart (3 steps)
 
@@ -64,6 +74,7 @@ Or as a plugin:
 | Skill | What Claude cannot do without it | Drop-in tool |
 |---|---|---|
 | [`/unity-connect-check`](skills/unity-connect-check/SKILL.md) | See your editor at all: proves the connection, scene, console and a screenshot | |
+| [`/first-game-coach`](skills/first-game-coach/SKILL.md) | Be your design mentor: scopes your idea down to one small game you will finish and writes `DESIGN.md` with a build order | |
 | [`/unity-use-the-engine`](skills/unity-use-the-engine/SKILL.md) | Pick Unity's built-in system (Cinemachine, NavMesh, Input System, URP post, Audio Mixer, Timeline...) instead of hand-writing it like web code, and check APIs against your Unity version | |
 | [`/unity-feature`](skills/unity-feature/SKILL.md) | Build one feature properly: plan, build, compile, play, screenshot, commit | |
 | [`/unity-compile-gate`](skills/unity-compile-gate/SKILL.md) | Keep the project green: one half-written script stops the whole editor | |
@@ -77,8 +88,9 @@ The three drop-in tools were compiled and run in a Unity 6 (6000.7.0f1) Windows 
 ## What is in this repo
 
 ```
-skills/        8 Claude Code skills, 3 with drop-in C# tools (copy to .claude/skills/ or install as a plugin)
+skills/        9 Claude Code skills, 3 with drop-in C# tools (copy to .claude/skills/ or install as a plugin)
 docs/
+  00-start-here-beginner.md            the full beginner path: 4 evenings, what you do vs what Claude does, when stuck
   01-connect-claude-code-to-unity.md   setup, transports, troubleshooting, how the agent "sees"
   02-build-your-first-game.md          how to scope, design and build a first small game with Claude
   03-the-agent-toolkit.md              the MCP servers we use (Unity, Playwright, Blender) and how they fit together
