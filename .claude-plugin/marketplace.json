@@ -1,0 +1,11 @@
+{
+  "name": "unity-claude-code-games",
+  "owner": { "name": "Akhil M", "url": "https://github.com/akhilm2223" },
+  "plugins": [
+    {
+      "name": "unity-gamedev",
+      "source": "./",
+      "description": "Skills for building Unity games with Claude Code: connection check, one-feature workflow, compile gate, game feel pass."
+    }
+  ]
+}
