@@ -123,6 +123,21 @@ The MCP for Unity window also has **Configure All Detected Clients**, which can 
 
 HTTP is simpler to debug: if `http://127.0.0.1:8080/mcp` is not reachable, you know the editor side is down.
 
+### Using OpenAI Codex instead (or as well)
+
+The Unity side is the same. Codex connects to the same server:
+
+```bash
+codex mcp add UnityMCP --url http://127.0.0.1:8080/mcp
+codex mcp list        # should show UnityMCP, enabled
+```
+
+- **Skills:** Codex uses the same `SKILL.md` format. Copy this repo's `skills/` folders into `~/.codex/skills/` (all projects) instead of `.claude/skills/`.
+- **Project rules:** Codex reads `AGENTS.md`. Copy [`template/CLAUDE.md`](../template/CLAUDE.md) to your project root as `AGENTS.md` (keep both files if your team uses both agents).
+- **Invoking skills:** mention the skill by name in your prompt (for example *"use the unity-feature skill to add the jump"*).
+
+We run both agents on the same Unity project. Do not let both edit at the same time: one half-written script from either stops the editor for both.
+
 ## 6. Prove it works
 
 Start Claude Code in the project folder:
