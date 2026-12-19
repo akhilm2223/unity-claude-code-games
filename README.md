@@ -2,7 +2,7 @@
 
 # Build Unity games with Codex and GPT-6.3 Astra
 
-**11 Codex skills and 4 C# tools for Unity 6.** Connect Codex to the editor, build one mechanic at a time, and check the result in Play mode.
+**12 Codex skills and 4 C# tools for Unity 6.** Connect Codex to the editor, translate plain English into pro game-dev terms, build one mechanic at a time, and check the result in Play mode.
 
 Free and MIT-licensed. By [Akhil Mattaparthi](https://github.com/akhilm2223), creator of [Sportacle](https://livewebtennis.com).
 
@@ -23,6 +23,8 @@ Free and MIT-licensed. By [Akhil Mattaparthi](https://github.com/akhilm2223), cr
 > Read GAME.md. My idea is ___. The one decision I want players to enjoy is ___. Build just enough to let me succeed, miss and retry. Use primitives. Spend $0 on generation. Give me the controls and one test that would prove the game is ignoring my input.
 
 **Already building?** Jump to the [Unity debugging field guide](skills/unity-regression-check/references/field-guide.md). Pick one of nine experiments, from a character's slipping feet to a Web build that ignores touch. Each explains what to measure and which result would rule out a suspected cause.
+
+**Not a game dev and don't know the pro words?** Start with [`$gamedev-director`](skills/gamedev-director/SKILL.md). Describe what looks or feels wrong in plain English ("looks plastic", "hits feel weak", "lags on phones") and it translates your words into exact studio terminology, picks the right workflow stage, and routes to the right skill.
 
 ## Why this exists
 
@@ -82,6 +84,7 @@ The table and guides use the project-local names. For the plugin, replace `$` wi
 
 | Skill | What it does | Drop-in tool |
 |---|---|---|
+| [`$gamedev-director`](skills/gamedev-director/SKILL.md) | Translate plain English into pro game-dev terms (500+ studio concepts), audit builds, and orchestrate the other skills | [Phrasebook & 10 manuals](skills/gamedev-director/references/00-plain-english-translator.md) |
 | [`$unity-connect-check`](skills/unity-connect-check/SKILL.md) | Verify the editor connection, scene, console and Game view | |
 | [`$first-game-coach`](skills/first-game-coach/SKILL.md) | Scope a small game and write a one-page `DESIGN.md` | |
 | [`$unity-use-the-engine`](skills/unity-use-the-engine/SKILL.md) | Choose built-in Unity systems and check API compatibility | |

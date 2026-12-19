@@ -1,7 +1,7 @@
 {
   "name": "unity-gamedev",
-  "description": "11 Unity 6 skills for Codex with GPT-6.3 Astra. Connect the editor, build features, playtest, diagnose regressions and ship.",
-  "version": "0.2.0",
+  "description": "12 Unity 6 skills for Codex with GPT-6.3 Astra. Translate plain English into pro game-dev terms, orchestrate workflows, build features, playtest, diagnose regressions and ship.",
+  "version": "0.3.0",
   "author": {
     "name": "Akhil M",
     "url": "https://github.com/akhilm2223"
