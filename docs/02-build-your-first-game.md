@@ -2,13 +2,13 @@
 
 This guide takes you from an empty Unity project to a small game that is **actually fun**: a target-smashing arcade game you can finish in a weekend. Not a tech demo. A game with a goal, a score, a fail state and feel.
 
-It assumes you finished [01. Connect Claude Code to Unity](01-connect-claude-code-to-unity.md) and Claude can take a screenshot of your Game view.
+It assumes you finished [01. Connect Codex to Unity](01-connect-codex-to-unity.md) and Codex can take a screenshot of your Game view.
 
 ---
 
 ## Contents
 
-1. [The mindset: you design, Claude builds](#1-the-mindset-you-design-claude-builds)
+1. [The mindset: you design, Codex builds](#1-the-mindset-you-design-codex-builds)
 2. [Pick a game you can finish](#2-pick-a-game-you-can-finish)
 3. [Write a one-page design](#3-write-a-one-page-design)
 4. [Build order: the vertical slice](#4-build-order-the-vertical-slice)
@@ -21,20 +21,20 @@ It assumes you finished [01. Connect Claude Code to Unity](01-connect-claude-cod
 
 ---
 
-## 1. The mindset: you design, Claude builds
+## 1. The mindset: you design, Codex builds
 
 The biggest mistake beginners make with AI is asking for "a game." You get something that runs and is not fun, and you cannot tell why.
 
 Split the work:
 
-| You own | Claude owns |
+| You own | Codex owns |
 |---|---|
 | What the game is and why it is fun | Writing the C# |
 | The feel: too slow, too floaty, too easy | Wiring scenes, prefabs and components |
 | Deciding what to cut | Fixing compile errors |
 | Playtesting | Running tests and taking screenshots |
 
-Claude is the fastest junior engineer you will ever work with. It is not a game designer. Your taste is the product.
+Give Codex a testable goal. Play the result yourself and decide what feels right.
 
 ## 2. Pick a game you can finish
 
@@ -53,7 +53,7 @@ We will build **Smash**: throw balls at a tower of blocks. Knock every block off
 
 ## 3. Write a one-page design
 
-Before any code, write `DESIGN.md` in your project. Claude reads it every time you ask for a feature, so it never drifts from your idea. Keep it short:
+Before any code, write `DESIGN.md` in your project. Ask Codex to read it before starting a feature. Keep it short:
 
 ```markdown
 # Smash
@@ -110,7 +110,7 @@ Then **you** play it. Is the throw too weak? Too floaty? Change the numbers in t
 
 > Add a platform (5x1x5) at 12 units in front of the camera. Write a TowerBuilder script that stacks blocks (1x1x1 cubes with Rigidbodies, mass 0.5) in a 3x3 base, 4 levels high, on the platform when the round starts. Make the block a prefab. Screenshot the Game view.
 
-Watch for blocks that jitter or explode on spawn. If they do, ask Claude to check Rigidbody sleep settings and spawn spacing. This is a real physics problem worth learning.
+Watch for blocks that jitter or explode on spawn. If they do, ask Codex to check Rigidbody sleep settings and spawn spacing. This is a real physics problem worth learning.
 
 ### Step 3: Detect a cleared block
 
@@ -128,7 +128,7 @@ Now you have a **complete game**. Ugly, but complete. Play it 10 times. Commit. 
 
 ### Step 6: Feel
 
-Run the [`/game-feel-pass`](../skills/game-feel-pass/SKILL.md) skill, or ask for each item yourself. See the next section.
+Run the [`$game-feel-pass`](../skills/game-feel-pass/SKILL.md) skill, or ask for each item yourself. See the next section.
 
 ## 6. Game feel: why your game feels flat
 
@@ -147,7 +147,7 @@ Game feel is most of the difference between "it works" and "one more go." These 
 
 Two rules:
 
-1. **Feel is tuned, not coded.** Claude writes the system. You play and change the numbers. That is why tuning values belong in ScriptableObjects.
+1. **Feel is tuned, not coded.** Codex writes the system. You play and change the numbers. That is why tuning values belong in ScriptableObjects.
 2. **Too much is a real failure.** If the screen shakes on everything, nothing feels big. Save the biggest effects for the biggest moments.
 
 ## 7. Playtest like a designer
@@ -155,7 +155,7 @@ Two rules:
 - **Watch someone else play** without helping. Where they get confused is your next fix.
 - **Write down the first 3 things** they say. "Wait, how do I..." is gold.
 - **Track one number.** For Smash: average throws per win. If everyone wins in 2 throws, it is too easy.
-- **Ask Claude to add a debug overlay** (F1 toggles it) showing physics values and the score breakdown. It makes tuning 10x faster.
+- **Ask Codex to add a debug overlay** (F1 toggles it) showing physics values and the score breakdown. It makes tuning 10x faster.
 
 ## 8. Ship it
 
@@ -165,7 +165,7 @@ You learn more from shipping a small game than from building half of a big one.
 - **Android:** install the Android module in Unity Hub, switch the build profile, build an APK.
 - **iPhone:** needs a Mac with Xcode. Unity exports an Xcode project you build there.
 
-Ask Claude to write an editor build script (`Assets/Editor/BuildAll.cs`) that builds every platform with one menu item and reports errors. Run it before every release, so "it compiles in the editor" and "it builds" are never confused.
+Ask Codex to write an editor build script (`Assets/Editor/BuildAll.cs`) that builds every platform with one menu item and reports errors. Run it before every release, so "it compiles in the editor" and "it builds" are never confused.
 
 Then post a 15-second clip of the best moment. That clip is your game's real landing page.
 
@@ -184,7 +184,7 @@ Patterns that work:
 - **Give a "done when."** "Done when: the ball never passes through the paddle in 20 hits."
 - **Ask for the plan first** on anything bigger than one script.
 - **Make it look.** "Screenshot and describe" catches more bugs than any review.
-- **Teach it once.** When Claude makes the same mistake twice, add the rule to `CLAUDE.md`.
+- **Teach it once.** When Codex makes the same mistake twice, add the rule to `AGENTS.md`.
 
 ## 10. Where to go next
 
@@ -197,4 +197,4 @@ Star the repo to follow along. More guides are coming.
 
 ---
 
-Back to the [README](../README.md) · Previous: [01. Connect Claude Code to Unity](01-connect-claude-code-to-unity.md)
+Back to the [README](../README.md) · Previous: [01. Connect Codex to Unity](01-connect-codex-to-unity.md)

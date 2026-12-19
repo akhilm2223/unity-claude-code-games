@@ -1,12 +1,12 @@
 # 04. Lessons from real sessions
 
-Things that happened to us while building games with Claude Code and Unity. None of these are in tutorials, and an agent will not warn you about them before they happen. Each one cost us time.
+These lessons came from earlier Unity projects and informed the Codex skills in this repository. If you have a bug right now, the [Unity field guide](../skills/unity-regression-check/references/field-guide.md) gives you nine small experiments to isolate the cause. For a new idea, start with [GAME.md](../GAME.md).
 
 ---
 
 ### 1. One broken script stops the whole editor
 **What happened:** an agent left half-finished scripts in `Assets/` overnight. Unity recompiled, failed, and every editor tool the other agent relied on stopped working. About 25 minutes lost before anyone noticed.
-**Rule:** only save C# into `Assets/` or `Packages/` when it compiles. Draft big changes outside the project. Put this rule in `CLAUDE.md`.
+**Rule:** only save C# into `Assets/` or `Packages/` when it compiles. Draft big changes outside the project. Put this rule in `AGENTS.md`.
 
 ### 2. "It compiles" is not "it works"
 **What happened:** features that compiled cleanly did nothing in Play mode (a reference never assigned, a component on the wrong object).
@@ -22,7 +22,7 @@ Things that happened to us while building games with Claude Code and Unity. None
 
 ### 5. The agent's Unity knowledge is out of date
 **What happened:** perfectly normal-looking code produced obsolete-API warnings on Unity 6 (for example, the `FindObjectsByType` overload with a sort mode was deprecated). Older advice also suggests APIs that changed names (`Rigidbody.velocity` is now `linearVelocity`).
-**Rule:** treat new obsolete warnings as errors. Have Claude check APIs against your installed version, not its memory.
+**Rule:** treat new obsolete warnings as errors. Have Codex check APIs against your installed version, not its memory.
 
 ### 6. Agents hand-roll what Unity already has
 **What happened:** asked for a camera follow, an agent wrote a custom smoothing script instead of using Cinemachine. It worked, then fought every other camera feature we added.

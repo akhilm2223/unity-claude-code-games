@@ -1,7 +1,6 @@
 ---
 name: unity-feature
 description: Use when building any new mechanic, system or scene change in a Unity project. Runs one feature through plan, build, compile gate, Play-mode check with a screenshot, and commit. Use for "add a feature", "build the jump", "make enemies spawn", "implement scoring".
-argument-hint: "<feature> [done when: <how we know it works>]"
 ---
 
 # One Unity feature, done properly
@@ -9,7 +8,8 @@ argument-hint: "<feature> [done when: <how we know it works>]"
 Build exactly one feature. Do not start a second one in the same run.
 
 ## 1. Understand
-- Read `CLAUDE.md` and `DESIGN.md` if they exist.
+- Read `AGENTS.md` and `DESIGN.md` if they exist.
+- Preserve a working checkpoint and note the starting scene, camera and controls. Use local placeholders first. Do not purchase, generate paid assets, upload private files or publish without explicit approval.
 - Restate the feature in one sentence and the **done when** check. If the user gave none, propose one that can be seen in Play mode, and use it.
 
 ## 2. Plan (show it before writing code)
@@ -29,12 +29,13 @@ Keep the plan to 10 lines. For anything touching more than 3 scripts, wait for t
 - If the editor is compiling, wait and read again. Never move on while compile errors exist.
 
 ## 5. Look
-- Enter Play mode, exercise the feature (simulate input or let physics run), take a Game view screenshot, exit Play mode.
+- Save your scene changes before entering Play mode. Exercise the feature, try the input that should not trigger it, then retry from reset. Capture the Game view and relevant state changes. Exit Play mode.
+- Label simulated inputs and untested controls. If you cannot run the editor, give manual steps and stop before declaring success.
 - Describe what the screenshot shows and whether the **done when** check passed. If it did not, fix and repeat steps 4 and 5. Stop after 3 failed attempts and report what you tried.
 
 ## 6. Commit
-- Save the scene. Commit with a message naming the feature: `Add charged throw (ThrowController, ThrowSettings)`.
-- If you learned a project rule (a gotcha, a convention), add one line to `CLAUDE.md`.
+- When commits are authorized, commit only the tested feature's files with a descriptive message: `Add charged throw (ThrowController, ThrowSettings)`.
+- If you learned a project rule (a gotcha, a convention), add one line to `AGENTS.md`.
 
 ## Report
 Feature, files changed, done-when result, screenshot description, commit hash, and any tuning values the user should try changing.

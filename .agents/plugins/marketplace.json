@@ -1,0 +1,20 @@
+{
+  "name": "unity-codex-astra-games",
+  "interface": {
+    "displayName": "Unity for Codex"
+  },
+  "plugins": [
+    {
+      "name": "unity-gamedev",
+      "source": {
+        "source": "local",
+        "path": "./"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

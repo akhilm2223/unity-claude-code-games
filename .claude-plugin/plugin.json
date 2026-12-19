@@ -1,8 +1,0 @@
-{
-  "name": "unity-gamedev",
-  "description": "Skills for building Unity games with Claude Code: connect, use the engine, one-feature workflow, compile gate, playtest eyes, game feel, build and ship, web check, Asset Store intake.",
-  "version": "0.1.0",
-  "author": { "name": "Akhil M", "url": "https://github.com/akhilm2223" },
-  "homepage": "https://github.com/akhilm2223/unity-claude-code-games",
-  "license": "MIT"
-}

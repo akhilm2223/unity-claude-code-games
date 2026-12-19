@@ -1,120 +1,102 @@
 <div align="center">
 
-# Claude Code skills for building games in Unity
+# Build Unity games with Codex and GPT-6.3 Astra
 
-**The skills, drop-in tools and hard-won lessons Claude Code does not have on its own: connect it to the Unity Editor, make it use the engine instead of rebuilding it, let it see and playtest its own work, and ship.**
+**11 Codex skills and 4 C# tools for Unity 6.** Connect Codex to the editor, build one mechanic at a time, and check the result in Play mode.
 
-Free and MIT-licensed. Built by [Akhil](https://github.com/akhilm2223), who ships webcam-controlled sports games ([livewebtennis.com](https://livewebtennis.com)).
+Free and MIT-licensed. By [Akhil Mattaparthi](https://github.com/akhilm2223), creator of [Sportacle](https://livewebtennis.com).
 
 ![Webcam tennis built in Unity](docs/media/demo.gif)
 
-*The game above is built in Unity, with Claude Code working inside the editor.*
+*Webcam tennis in Unity. This repository shares the development tools, not the game source.*
 
-**[Never built a game? Start here](docs/00-start-here-beginner.md)** · [Skills](#the-skills) · [Connect Claude Code to Unity](docs/01-connect-claude-code-to-unity.md) · [Agent toolkit](docs/03-the-agent-toolkit.md) · [Lessons](docs/04-lessons-from-real-sessions.md) · [First game guide](docs/02-build-your-first-game.md)
+**[Start here](docs/00-start-here-beginner.md)** · [Install](#install-the-skills) · [Skills](#the-skills) · [Connect Codex to Unity](docs/01-connect-codex-to-unity.md) · [First game](docs/02-build-your-first-game.md) · [Toolkit](docs/03-the-agent-toolkit.md) · [Lessons](docs/04-lessons-from-real-sessions.md)
 
 </div>
 
 ---
 
+## Start with one playable moment
+
+**Have an idea?** Copy [GAME.md](GAME.md) beside `Assets/` in your Unity project. It walks through an original sky-crane game, from deciding when to release a battery to lighting a floating lighthouse. Adapt the example to your own game. After [connecting the editor](#connect-the-editor), try:
+
+> Read GAME.md. My idea is ___. The one decision I want players to enjoy is ___. Build just enough to let me succeed, miss and retry. Use primitives. Spend $0 on generation. Give me the controls and one test that would prove the game is ignoring my input.
+
+**Already building?** Jump to the [Unity debugging field guide](skills/unity-regression-check/references/field-guide.md). Pick one of nine experiments, from a character's slipping feet to a Web build that ignores touch. Each explains what to measure and which result would rule out a suspected cause.
+
 ## Why this exists
 
-I built games on the web for a long time. My one big mistake was building them in Three.js.
+I kept rebuilding physics, lighting and editor tools by hand in my web games. Moving to Unity saved that work. But a clean compile still doesn’t tell you whether the player has a movement script attached or whether pressing Jump actually does anything.
 
-Every feature Unity gives you for free (physics, lighting, an editor, one build for web, Android and iPhone) I was rebuilding by hand. When I moved to Unity with Claude Code connected to the editor, the agent could create scenes, read the console, fix its own compile errors and take screenshots to check its work.
+These skills give Codex a way to check. Through [MCP for Unity](https://github.com/CoplayDev/unity-mcp), it can inspect the scene, wire up components, read the console and capture the Game view. You decide what feels right by playing it.
 
-A simple game is a few minutes of work on the web. The reason to use Unity is everything it gives you. But a coding agent out of the box does not know how to use it well: it cannot see the editor, it hand-writes systems Unity already ships, its API knowledge is out of date, and it says "done" without ever playing the game.
+## Install the skills
 
-This repo fixes that. Every skill here is something Claude cannot do or does not know by itself, taken from building and shipping real games with it.
+Install the [Codex CLI](https://developers.openai.com/codex/cli/) and Git. Choose **one** way to install the skills:
 
-## What this is, and what it is not
+**Plugin** (Codex CLI with `codex plugin` support):
 
-**It is** scaffolding and hard-won process: the setup that lets Claude work inside Unity, skills that make it work like a careful game developer, tested drop-in tools, and lessons that save you hours.
+```bash
+codex plugin marketplace add akhilm2223/unity-codex-astra-games
+codex plugin add unity-gamedev@unity-codex-astra-games
+```
 
-**It is not** a "make me a game" button, an engine or a code generator. It does not supply art, audio or taste. You are the designer; Claude is the engineer. If you do the design and play every feature yourself, it meaningfully raises your odds of actually shipping a small Unity game.
+**Project only:** Copy the folders inside [`skills/`](skills/) to `.agents/skills/` at your Unity project root, keeping each skill’s C# files with it.
 
-**Honest requirements:** Unity 6, Claude Code, git, uv (Python), a machine that runs Unity, and about 20 GB free disk. It depends on the third-party [MCP for Unity](https://github.com/CoplayDev/unity-mcp) package for the editor connection. iPhone builds need a Mac.
+For either method, adapt [`template/AGENTS.md`](template/AGENTS.md) at the project root. Merge it with existing instructions rather than overwriting them.
 
-**Never built a game?** Follow **[00. Start here](docs/00-start-here-beginner.md)**: four evenings from setup to a shipped game, with exactly what you do and what Claude does at each step.
+## Connect the editor
 
-## Quickstart (3 steps)
+1. Install [uv](https://docs.astral.sh/uv/), open your Unity 6 project and choose **Window → Package Manager → + → Add package from git URL**:
 
-1. **Install Unity 6** (any 6000.x; tested on 6000.7.0f1) and [Claude Code](https://code.claude.com).
-2. **Add the Unity MCP package** to your project: Package Manager, `+`, *Add package from git URL*:
    ```
    https://github.com/CoplayDev/unity-mcp.git?path=/MCPForUnity#main
    ```
-3. **Connect Claude Code** from your Unity project folder:
+
+2. In **Window → MCP for Unity**, start the HTTP server. Register it once for your user account, or use the [project-only configuration](docs/01-connect-codex-to-unity.md#5-connect-codex) instead:
+
    ```bash
-   claude mcp add --transport http UnityMCP http://127.0.0.1:8080/mcp
+   codex mcp add UnityMCP --url http://127.0.0.1:8080/mcp
+   codex mcp list
    ```
-   Then open Window > MCP for Unity, start the server, and ask Claude: *"Check the Unity connection and list the scene objects."*
 
-   **Using OpenAI Codex?** Same Unity server: `codex mcp add UnityMCP --url http://127.0.0.1:8080/mcp`. Skills go in `~/.codex/skills/`, and the rules template goes in as `AGENTS.md`. [Details](docs/01-connect-claude-code-to-unity.md#using-openai-codex-instead-or-as-well).
+3. From the project folder containing `Assets/`, start Codex with [GPT-6.3 Astra](https://developers.openai.com/codex/models/) if available on your account:
 
-Full walkthrough with every gotcha: **[docs/01-connect-claude-code-to-unity.md](docs/01-connect-claude-code-to-unity.md)**
+   ```bash
+   codex -m gpt-6.3-astra
+   ```
 
-<details>
-<summary><b>Or let Claude Code install the skills for you</b></summary>
+   To check availability, start `codex` and type `/model`. In Codex, use `/mcp` to check the connection and `/skills` to find the skills. Try this first:
 
-Paste this into Claude Code inside your Unity project:
+   > `$unity-gamedev:unity-connect-check` Show me the active scene, console errors and a Game view screenshot. Don’t change the scene.
 
-```
-Install the skills and the CLAUDE.md template from https://github.com/akhilm2223/unity-claude-code-games into this project (.claude/skills and ./CLAUDE.md). Do not overwrite an existing CLAUDE.md; merge it.
-```
+The quickstart uses the plugin prefix. If you copied the skills into `.agents/skills/`, use `$unity-connect-check` instead. Once you see the right project, try a small feature in a test scene:
 
-Or as a plugin:
+> `$unity-gamedev:unity-feature` Add a bouncing ball and a floor. Done when the ball bounces three times without falling through the floor. Count the contacts in Play mode and show me a screenshot.
 
-```
-/plugin marketplace add akhilm2223/unity-claude-code-games
-/plugin install unity-gamedev@unity-claude-code-games
-```
-
-</details>
+New to Unity? Follow the [four-evening beginner guide](docs/00-start-here-beginner.md). If the connection fails, see [troubleshooting](docs/01-connect-codex-to-unity.md#10-troubleshooting).
 
 ## The skills
 
-| Skill | What Claude cannot do without it | Drop-in tool |
+The table and guides use the project-local names. For the plugin, replace `$` with `$unity-gamedev:` or select the skill from `/skills`.
+
+| Skill | What it does | Drop-in tool |
 |---|---|---|
-| [`/unity-connect-check`](skills/unity-connect-check/SKILL.md) | See your editor at all: proves the connection, scene, console and a screenshot | |
-| [`/first-game-coach`](skills/first-game-coach/SKILL.md) | Be your design mentor: scopes your idea down to one small game you will finish and writes `DESIGN.md` with a build order | |
-| [`/unity-use-the-engine`](skills/unity-use-the-engine/SKILL.md) | Pick Unity's built-in system (Cinemachine, NavMesh, Input System, URP post, Audio Mixer, Timeline...) instead of hand-writing it like web code, and check APIs against your Unity version | |
-| [`/unity-feature`](skills/unity-feature/SKILL.md) | Build one feature properly: plan, build, compile, play, screenshot, commit | |
-| [`/unity-compile-gate`](skills/unity-compile-gate/SKILL.md) | Keep the project green: one half-written script stops the whole editor | |
-| [`/unity-playtest-eyes`](skills/unity-playtest-eyes/SKILL.md) | Know if the game actually plays: frame rate, errors and screenshots from Play mode or a real build | `PlaytestProbe.cs` |
-| [`/game-feel-pass`](skills/game-feel-pass/SKILL.md) | Feel: hit-stop, shake, slow motion with **values tuned by playtesting a shipped game**, not tutorial defaults | `FeelKit.cs` |
-| [`/unity-build-ship`](skills/unity-build-ship/SKILL.md) | Build every platform with one command that reports errors, plus the platform gotchas we hit | `BuildAll.cs` |
-| [`/unity-web-check`](skills/unity-web-check/SKILL.md) | Test the web build in a real browser at phone sizes (portrait and sideways) with Playwright | |
-| [`/unity-asset-store`](skills/unity-asset-store/SKILL.md) | Bring in Asset Store art and sound properly: you download (it needs your login), Claude imports it, finds what came in, fixes pink materials, scale, colliders and texture sizes, and keeps store files out of a public repo | `AssetIntake.cs` |
+| [`$unity-connect-check`](skills/unity-connect-check/SKILL.md) | Verify the editor connection, scene, console and Game view | |
+| [`$first-game-coach`](skills/first-game-coach/SKILL.md) | Scope a small game and write a one-page `DESIGN.md` | |
+| [`$unity-use-the-engine`](skills/unity-use-the-engine/SKILL.md) | Choose built-in Unity systems and check API compatibility | |
+| [`$unity-feature`](skills/unity-feature/SKILL.md) | Plan, implement and playtest one feature | |
+| [`$unity-compile-gate`](skills/unity-compile-gate/SKILL.md) | Check compilation, warnings and tests | |
+| [`$unity-playtest-eyes`](skills/unity-playtest-eyes/SKILL.md) | Collect frame rate, errors and screenshots | `PlaytestProbe.cs` |
+| [`$unity-regression-check`](skills/unity-regression-check/SKILL.md) | Replay the same action before and after a change and find the first difference | [Field guide](skills/unity-regression-check/references/field-guide.md) |
+| [`$game-feel-pass`](skills/game-feel-pass/SKILL.md) | Tune hit-stop, shake, sound and slow motion | `FeelKit.cs` |
+| [`$unity-build-ship`](skills/unity-build-ship/SKILL.md) | Run platform builds and report errors | `BuildAll.cs` |
+| [`$unity-web-check`](skills/unity-web-check/SKILL.md) | Test desktop and phone layouts with Playwright | |
+| [`$unity-asset-store`](skills/unity-asset-store/SKILL.md) | Inspect downloaded assets, materials, scale and colliders | `AssetIntake.cs` |
 
 The four drop-in tools were compiled and run in a Unity 6 (6000.7.0f1) Windows build before publishing: 0 errors, 0 warnings, and the playtest probe wrote its report and screenshots.
 
-## What is in this repo
-
-```
-skills/        10 Claude Code skills, 4 with drop-in C# tools (copy to .claude/skills/ or install as a plugin)
-docs/
-  00-start-here-beginner.md            the full beginner path: 4 evenings, what you do vs what Claude does, when stuck
-  01-connect-claude-code-to-unity.md   setup, transports, troubleshooting, how the agent "sees"
-  02-build-your-first-game.md          how to scope, design and build a first small game with Claude
-  03-the-agent-toolkit.md              the MCP servers we use (Unity, Playwright, Blender) and how they fit together
-  04-lessons-from-real-sessions.md     14 things that went wrong for us, and the rule each one taught
-template/
-  CLAUDE.md                            rules for Claude in a Unity project (under 200 lines)
-  .mcp.json                            project-scoped MCP config, commit it for your team
-```
-
-## What this has actually built
-
-Honest numbers, so you know what to expect.
-
-**Shown:**
-- A web cricket game ported to a native Unity 6 project (URP, Input System) with Claude Code driving the editor through MCP. Clean builds with 0 errors for PC and Android.
-- The tennis game in the GIF above, built in Unity.
-- Claude creating scenes, wiring components, reading the console and fixing its own compile errors, and taking Game view screenshots to check its work.
-
-**Not shown yet:**
-- An iPhone build through this workflow (needs a Mac with Xcode).
-- A full commercial game made by the agent alone. You are still the designer. Claude is the fastest junior engineer you will ever have, not a studio.
+The original Unity cricket port (PC and Android) and tennis demo informed these skills. They predate this Codex edition. The toolkit doesn't include game assets or a verified iPhone build. Building for iPhone requires a Mac and Xcode.
 
 ## The rules that matter most
 
@@ -123,14 +105,14 @@ These come from real overnight sessions where things broke:
 1. **Never leave half-written C# in `Assets/` or `Packages/`.** Unity recompiles on every save. One broken file stops the whole editor, and the agent loses its tools. Write work in progress outside the project and copy it in only when it compiles.
 2. **The agent must look before it says done.** A screenshot of the Game view beats "I added the component."
 3. **One feature per step, committed.** Small steps are cheap to undo.
-4. **Write down what you learn** in `CLAUDE.md` so the next session does not repeat the mistake.
+4. **Write down what you learn** in `AGENTS.md` so the next session does not repeat the mistake.
 
 ## References and inspiration
 
+- [PJ Accetturo’s Astra article](https://x.com/PJaccetturo/status/2133321658165539088) and [original GAME.md](https://gist.github.com/theatlas-hub/3b0c9acff4ae13ce65025151faa184ae) inspired the exercises in [our Unity guide](GAME.md).
 - [gstack](https://github.com/garrytan/gstack) by Garry Tan (President and CEO of Y Combinator): the skills-repo format this follows.
-- [Anthropic skills](https://github.com/anthropics/skills) and the [Claude Code skills docs](https://code.claude.com/docs/en/skills).
-- [MCP for Unity](https://github.com/CoplayDev/unity-mcp) by Coplay: the bridge between Claude Code and the editor.
-- [Claude Code Game Studios](https://github.com/Donchitos/Claude-Code-Game-Studios): the browser-game route. This repo is the engine-native Unity route.
+- OpenAI’s [Codex skills](https://developers.openai.com/codex/skills/) and [MCP configuration](https://developers.openai.com/codex/mcp/).
+- [MCP for Unity](https://github.com/CoplayDev/unity-mcp) by Coplay: the bridge between Codex and the editor.
 - [Hugging Face: VibeGame](https://huggingface.co/blog/vibegame): why one-shot prompting does not make good games.
 - [YC gaming companies](https://www.ycombinator.com/companies/industry/gaming), including AI game builders like [Rosebud](https://www.ycombinator.com/companies/rosebud-ai).
 
@@ -142,4 +124,4 @@ Found a gotcha? Built something with this? Open an issue or PR. See [CONTRIBUTIN
 
 ## License
 
-MIT. Not affiliated with Unity Technologies or Anthropic.
+[MIT](LICENSE). Independent project, not affiliated with Unity Technologies or OpenAI.

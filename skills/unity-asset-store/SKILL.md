@@ -1,6 +1,6 @@
 ---
 name: unity-asset-store
-description: Use when bringing Asset Store assets (or any downloaded models, textures, sounds) into a Unity project. Splits the work between you (buying and downloading need your Unity login) and Claude (import, find what came in, fix pink materials, scale, colliders, compression, prefabs, place and screenshot). Adds a drop-in AssetIntake editor script. Use for "use this Asset Store pack", "import my asset", "materials are pink", "add art to my game", "is it ok to put store assets on GitHub".
+description: Use when bringing Asset Store assets (or any downloaded models, textures, sounds) into a Unity project. Splits the work between you (buying and downloading need your Unity login) and Codex (import, find what came in, fix pink materials, scale, colliders, compression, prefabs, place and screenshot). Adds a drop-in AssetIntake editor script. Use for "use this Asset Store pack", "import my asset", "materials are pink", "add art to my game", "is it ok to put store assets on GitHub".
 ---
 
 # Asset Store intake
@@ -9,10 +9,10 @@ Getting an Asset Store pack into a project is easy. Getting it to **look right, 
 
 ## Who does what
 
-| Step | You | Claude |
+| Step | You | Codex |
 |---|---|---|
-| Pick the asset | Choose it on the store. Claude can check the listing with you (pipeline, Unity version, size, license, last update). | Reads the listing details you paste and flags problems before you spend money or disk |
-| Get it | Buy or claim it, then **Window > Package Manager > My Assets > Download**. This needs your Unity login; Claude cannot do it. | Nothing. Wait for "downloaded" |
+| Pick the asset | Choose it on the store. Codex can check the listing with you (pipeline, Unity version, size, license, last update). | Reads the listing details you paste and flags problems before you spend money or disk |
+| Get it | Buy or claim it, then **Window > Package Manager > My Assets > Download**. This needs your Unity login; Codex cannot do it. | Nothing. Wait for "downloaded" |
 | Import | Nothing (or click Import yourself) | Imports it with `AssetIntake`, lists what came in |
 | Make it work | Look at the screenshot, say what looks wrong | Fixes pink materials, scale, colliders, texture sizes, builds prefabs, places it, screenshots |
 | Keep it legal | Decide public or private repo | Keeps store files out of a public repo |
@@ -40,7 +40,7 @@ Ask these five, in this order. Any "no" is a reason to pick a different pack.
 
 1. **Commit first** (`git commit`), so you can undo a bad import: `git checkout .` restores changed files, `git clean -n Assets` then `git clean -fd Assets` removes the new ones.
 2. Import: **Tools > Asset Intake > List downloaded packages**, then either
-   - with the editor open, Claude runs `AssetIntake.Import("part of the name")` through the MCP code tool and reads the Console when it finishes, or
+   - with the editor open, Codex runs `AssetIntake.Import("part of the name")` through the MCP code tool and reads the Console when it finishes, or
    - with Unity closed for that project (no `-quit`: it waits for the import, then exits 0 or 1):
    ```
    Unity.exe -batchmode -projectPath <project> -executeMethod AssetIntake.ImportCommandLine -assetName "part of the name" -logFile intake.log
@@ -48,7 +48,7 @@ Ask these five, in this order. Any "no" is a reason to pick a different pack.
    You can always use Package Manager's own Import button instead.
 3. **Project settings are blocked.** Before importing, the script reads the package and refuses if it would overwrite `ProjectSettings/` (tags, layers, input, quality). "Complete project" packs do this. Import those into a new empty project and copy what you need. It also warns when files already exist (normal for an update).
 4. Read the summary it prints: top folders, counts of prefabs, models, materials, textures, audio, scripts, demo scenes, then the pink report.
-5. If it brought scripts, run the compile gate (`/unity-compile-gate`) before anything else.
+5. If it brought scripts, run the compile gate (`$unity-compile-gate`) before anything else.
 
 ## Make it look right
 
@@ -61,7 +61,7 @@ Ask these five, in this order. Any "no" is a reason to pick a different pack.
 
 Then report again. Zero is the goal.
 
-## Make it game-ready (Claude does these, then screenshots)
+## Make it game-ready (Codex does these, then screenshots)
 
 - **Scale.** Drop the model next to a 1 m cube. A character should be about 1.8 m tall. Fix it in the model's import settings (Scale Factor), not by scaling the object in the scene.
 - **Colliders.** Store models usually have none. Use simple primitive colliders (box, capsule) for anything that moves; Mesh Collider only on static level geometry.

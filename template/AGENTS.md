@@ -1,6 +1,6 @@
-# CLAUDE.md (Unity project)
+# AGENTS.md (Unity project)
 
-Claude Code reads this file at the start of every session. Edit the top section for your game. Keep the whole file under about 200 lines.
+Codex reads this file at the start of every session. Edit the top section for your game. Keep the whole file under about 200 lines.
 
 ## This project
 
@@ -13,7 +13,8 @@ Claude Code reads this file at the start of every session. Edit the top section 
 ## How we work
 
 - One feature at a time: plan, build, compile gate, look (Play mode screenshot), commit.
-- A feature is done only when the "done when" check passed in Play mode and you saw it in a screenshot.
+- Save a working baseline. Test the intended action, a deliberate miss and a retry from the same start. A screenshot proves appearance, not input or sound.
+- Use local primitives first. External generation budget: $0. Ask for approval before spending, uploading project data or publishing. Quote the total cost including retries.
 - Ask before changing more than 3 scripts in one step.
 - Commit after each working feature with a message that names it.
 
@@ -33,9 +34,10 @@ Claude Code reads this file at the start of every session. Edit the top section 
 - Game view screenshot after every visible change. Describe what you see.
 - Read the console for errors and warnings, not just the compile result.
 - If something looks wrong, say so. Do not claim it works without looking.
+- Label human play, scripted tests and concept video separately. Report what is untested. Leave the scene path, controls, checkpoint and steps to reproduce any remaining failure.
 
 ## Lessons learned
 
-Add one line each time Claude makes a mistake twice, with the date.
+Add one line each time Codex makes a mistake twice, with the date.
 
 - <date>: <rule>

@@ -19,7 +19,7 @@ Menu: **Build > Windows / Web / Android**. Command line (Unity closed for that p
 Unity.exe -batchmode -projectPath <project> -executeMethod BuildAll.Web -logFile build.log
 ```
 
-It prints `[BuildAll] <target>: Succeeded/Failed, N errors, size, time` and exits with code 0 or 1, so scripts and Claude can tell.
+It prints `[BuildAll] <target>: Succeeded/Failed, N errors, size, time` and exits with code 0 or 1, so scripts and Codex can tell.
 
 ## Gotchas we actually hit
 

@@ -1,6 +1,6 @@
 ---
 name: unity-use-the-engine
-description: Use before building any system in Unity (camera, physics, UI, audio, effects, AI movement, input, tuning, save data). Stops Claude from hand-writing what Unity already ships, and picks the built-in system instead. Use for "add a camera", "make enemies move", "add effects", "add UI", "how should I build X in Unity".
+description: Use before building any system in Unity (camera, physics, UI, audio, effects, AI movement, input, tuning, save data). Stops Codex from hand-writing what Unity already ships, and picks the built-in system instead. Use for "add a camera", "make enemies move", "add effects", "add UI", "how should I build X in Unity".
 ---
 
 # Use the engine, do not rebuild it

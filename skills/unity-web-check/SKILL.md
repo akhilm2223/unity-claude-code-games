@@ -9,16 +9,16 @@ The editor is not the browser. Web builds fail in ways the editor never shows: b
 
 ## Needs
 
-- The Playwright MCP server: `claude mcp add playwright -- npx @playwright/mcp@latest`
+- The Playwright MCP server: `codex mcp add playwright -- npx -y @playwright/mcp@latest`
 - A web build (see `unity-build-ship`) served over HTTP. Opening `index.html` from disk does not work.
-  Local server from the build folder: `npx http-server Builds/Web -p 8080 --brotli --gzip` (or upload to itch.io and test that URL).
+  From the project root, serve `BuildAll`'s output locally: `npx http-server Builds/Web -a 127.0.0.1 -p 8081 --brotli --gzip -c-1`. Leave port 8080 free for Unity MCP.
 
 ## Steps
 
 1. **Load.** Navigate to the build URL. Wait until the Unity loading bar is gone and the canvas is drawing (wait up to 60 seconds on first load; web builds are large).
 2. **Console.** Read the browser console. Any error is a failure. Common ones:
    - `Unable to parse ... .br` or `.gz` / `Content-Encoding`: the host is not sending compression headers. Fix: Decompression Fallback in Player Settings, or Gzip compression, or server headers.
-   - `Out of memory`: lower texture sizes or the memory setting in Player Settings; test again on phone size.
+   - `Out of memory`: profile peak allocations during loading, try smaller textures and retest on the affected device. Resizing a desktop viewport does not reproduce a phone's memory limits.
    - `404` for `.data` / `.wasm`: the upload is missing files or the folder structure changed.
 3. **Screens.** Resize and screenshot at each size, describe each one:
 
@@ -31,12 +31,12 @@ The editor is not the browser. Web builds fail in ways the editor never shows: b
 
    Check: canvas fills the space, nothing important is cut off, text is readable, buttons are big enough to tap (about 44 px).
 4. **Play a little.** Click the canvas to focus it, use the main control for a few seconds, screenshot again. Web input bugs (focus, pointer lock, touch) show up here.
-5. **Size.** Note the total download size. Over about 30 MB, players on phones leave before it loads.
+5. **Size.** With an empty cache, record transferred bytes and time to the first accepted input. Check the largest file first. Test caching separately on the intended host.
 
 ## Report
 
 ```
-URL: http://localhost:8080
+URL: http://127.0.0.1:8081
 Load: 14 s, canvas drawing
 Console: 0 errors, 1 warning (listed)
 1366x768 ok | 390x844 HUD top-right cut off | 844x390 ok | 768x1024 ok
